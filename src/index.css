@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Use class-based dark mode via the `dark` class on <html> (Tailwind config)
+  If your Tailwind setup requires a custom variant, configure it in
+  tailwind.config.js; keep this file free of non-standard at-rules. */
+
+:root {
+  --color-primary: #4f46e5;
+  --color-secondary: #0ea5e9;
+  --color-accent: #f59e0b;
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+  --color-surface: #f8fafc;
+  /* removed dark-specific color vars */
+}
+
+html {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Let Tailwind utility classes control button appearance.
+   Apply a minimal reset only to buttons without a class so component
+   buttons using Tailwind utilities are unaffected. */
+button:not([class]) {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Use a subtle ring for focus to avoid the default yellow ring on macOS */
+button:not([class]):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(79,70,229,0.18);
+}
+
+/* Remove reliance on `prefers-color-scheme` so theme toggles via
+   adding/removing the `.dark` class behave consistently. */
